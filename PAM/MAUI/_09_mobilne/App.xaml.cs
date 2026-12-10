@@ -1,4 +1,6 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using _09_mobilne.Pages;
+using _09_mobilne.ViewModel;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace _09_mobilne
 {
@@ -7,11 +9,12 @@ namespace _09_mobilne
         public App()
         {
             InitializeComponent();
+            MainPage = new NavigationPage(new MainPage());
         }
 
         protected override Window CreateWindow(IActivationState? activationState)
         {
-            return new Window(new AppShell());
+            return new Window(MainPage);
         }
     }
 }

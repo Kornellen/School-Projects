@@ -35,11 +35,18 @@
                 Grid.Column="1"
                 Padding="15"
                 Text="{Binding CurrentQuestion}" />
+
             <Label
                 Grid.Row="1"
                 Grid.Column="2"
-                Margin="-100,17,0,0"
-                Text="{Binding Points}" />
+                Margin="-100,17,0,0">
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span Text="Punkty: " />
+                        <Span Text="{Binding Points}" />
+                    </FormattedString>
+                </Label.FormattedText>
+            </Label>
             <VerticalStackLayout
                 Grid.Row="2"
                 Grid.ColumnSpan="4"

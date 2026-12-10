@@ -1,6 +1,5 @@
 ﻿using _09_mobilne.Models;
 using System.ComponentModel;
-using System.Diagnostics;
 
 namespace _09_mobilne.ViewModel
 {
@@ -22,13 +21,32 @@ namespace _09_mobilne.ViewModel
         public int SelectedAnswer{ get; set { field = value; OnPropertyChanged(nameof(SelectedAnswer)); } }
 
         private int _points = 0;
-        public string Points { get => $"Punkty: {_points}"; }
+        public int Points { get => _points; }
 
         public Question SelectedQuestion 
         { 
             get; 
             
             private set { field = value; }
+        }
+
+
+
+        public string PointsToText
+        {
+            get 
+            { 
+                switch (Points+1)
+                {
+                    case 5:
+                        return "Doskonale!";
+                    case 4:
+                    case 3:
+                        return "Dobrze";
+                    default:
+                        return "Spróbuj jeszcze raz...";
+                } 
+            }
         }
 
         private int _currentQuestion = 1;
@@ -58,7 +76,7 @@ namespace _09_mobilne.ViewModel
             if (CheckIsAnswerCorrect(SelectedAnswer)) _points++;
             OnPropertyChanged(nameof(Points));
 
-            if (IsEnd()) return;
+            if (IsEnd()) { return; }
             
             _currentQuestion++;
             OnPropertyChanged(nameof(_currentQuestion));
@@ -68,7 +86,17 @@ namespace _09_mobilne.ViewModel
             OnPropertyChanged(nameof(CurrentQuestion));
         }
 
-        public string ButtonMessage { get { return _currentQuestion >=4 ? "ZAKOŃCZ" : "DALEJ"; } set; }
+        public string ButtonMessage { get { return _currentQuestion >4 ? "ZAKOŃCZ" : "DALEJ"; } set; }
+
+        public void ClearQuizData()
+        {
+            _points = 0;
+            _currentQuestion = 1;
+            
+            GetQuestion();
+            OnPropertyChanged(nameof(Points));
+            OnPropertyChanged(nameof(CurrentQuestion));
+        }
 
         public bool IsEnd()
         {
