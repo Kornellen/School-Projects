@@ -1,0 +1,86 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="_09_mobilne.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="#FAF0E6">
+
+    <ScrollView>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="100" />
+                <RowDefinition Height="50" />
+                <RowDefinition Height="10" />
+                <RowDefinition Height="50" />
+                <RowDefinition Height="250" />
+                <RowDefinition Height="50" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="30" />
+                <ColumnDefinition Width="300" />
+                <ColumnDefinition Width="30" />
+            </Grid.ColumnDefinitions>
+
+
+            <Label
+                Grid.Column="0"
+                Grid.ColumnSpan="4"
+                Padding="30"
+                FontAttributes="Bold"
+                FontSize="Title"
+                Text="Quiz Informatyczny"
+                TextColor="#DC143C" />
+            <Label
+                Grid.Row="1"
+                Grid.Column="1"
+                Padding="15"
+                Text="{Binding CurrentQuestion}" />
+            <Label
+                Grid.Row="1"
+                Grid.Column="2"
+                Margin="-100,17,0,0"
+                Text="{Binding Points}" />
+            <VerticalStackLayout
+                Grid.Row="2"
+                Grid.ColumnSpan="4"
+                Margin="0,0,0,10"
+                Padding="10,0">
+                <Border HeightRequest="1" />
+            </VerticalStackLayout>
+
+            <Label
+                Grid.Row="3"
+                Grid.RowSpan="2"
+                Grid.Column="0"
+                Grid.ColumnSpan="4"
+                Margin="10,0,0,10"
+                Padding="15"
+                FontSize="Medium"
+                Text="{Binding SelectedQuestion.Content}" />
+            <VerticalStackLayout
+                Grid.Row="4"
+                Grid.Column="1"
+                Grid.ColumnSpan="3"
+                Margin="0,30,0,0"
+                RadioButtonGroup.GroupName="answer"
+                RadioButtonGroup.SelectedValue="{Binding SelectedAnswer}">
+                <RadioButton Content="{Binding SelectedQuestion.Answers[0]}" Value="0" />
+                <RadioButton Content="{Binding SelectedQuestion.Answers[1]}" Value="1" />
+                <RadioButton Content="{Binding SelectedQuestion.Answers[2]}" Value="2" />
+                <RadioButton Content="{Binding SelectedQuestion.Answers[3]}" Value="3" />
+            </VerticalStackLayout>
+            <Button
+                x:Name="nextBtn"
+                Grid.Row="5"
+                Grid.Column="1"
+                BackgroundColor="#DC143C"
+                Clicked="nextBtn_Clicked"
+                CornerRadius="20"
+                HorizontalOptions="Center"
+                Text="{Binding ButtonMessage}"
+                VerticalOptions="Center"
+                WidthRequest="100" />
+        </Grid>
+    </ScrollView>
+
+</ContentPage>
